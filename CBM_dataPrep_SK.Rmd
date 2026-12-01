@@ -1,5 +1,6 @@
 ---
 title: "CBM_dataPrep_SK"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_dataPrep_SK', path = '..')$version`"
 author:
   - Celine Boisvenue
   - Camille Giuliano
