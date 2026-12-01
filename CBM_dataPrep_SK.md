@@ -1,9 +1,6 @@
 ---
 title: "CBM_dataPrep_SK"
 subtitle: "v.1.0.0.9000"
-author:
-  - Celine Boisvenue
-  - Camille Giuliano
 date: "Last updated: 2026-12-01"
 output:
   html_document:
@@ -20,23 +17,112 @@ editor_options:
 This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_dataPrep_SK/issues).
 :::
 
+### Authors
+
+- Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
+- Alex M Chubaty <achubaty@for-cast.ca> [ctb]
+- Camille Giuliano <camsgiu@gmail.com> [ctb]
+- Susan Murray <murray.e.susan@gmail.com> [ctb]
+
 ## Overview
 
 [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git) processes study area-specific spatially explicit inputs for use in [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass.git) and [CBM_core](https://github.com/PredictiveEcology/CBM_core.git). [SpaDES](https://SpaDES.PredictiveEcology.org) was designed for spatially explicit modelling and provides a wide variety of tools to support it. [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git) makes use of these tools. This module's inputs are study area and scenario specific making [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git) the most idiosyncratic module of the [spadesCBM](https://github.com/PredictiveEcology/spadesCBM.git) [deck](https://predictiveecology.github.io/spadesCBM/lexicon.html), meaning that this is the module that will require users to adapt their available information for their study area. We use an example that simulates a scenario where remotely-sensed disturbances are simulated in the managed forests of Saskatchewan from 1985 to 2011, as described in @boisvenue2016 (scenario = time horizon + disturbances). We suggest that users wanting to run [spadesCBM](https://github.com/PredictiveEcology/spadesCBM.git) for their study-area modify this module, adapting their inputs to produce the outputs of [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git). The module would then become **CBM_dataPrep_NewStudyArea**.
 
 ## Inputs
 
-| Name | Class | Description | Source |
-|-----------------|-----------------|---------------------|-----------------|
-| masterRaster | SpatRaster | Raster of study area | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1zUyFH8k6Ef4c_GiWMInKbwAl6m6gvLJW) |
-| adminLocator | SpatRaster | Spatial data source of Canada's administrative boundary names | [Statistics Canada](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpr_000a21a_e.zip) |
-| ageLocator | SpatRaster | Spatial data source of stand age | for SK: [2012 CASFRI inventory](https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs) | 
-| ageDataYear | Numeric | Year that the ages in ageLocator represent | [2012 CASFRI inventory](https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs) |
-| spsLocator | SpatRaster | Spatial data source of cohort species locations | [2012 CASFRI inventory](https://drive.google.com/file/d/1wQwL595kkxseq9CtDKLvHQgJ8JxS8x-L) |
-| prodLocator | SpatRaster | Spatial data source of productivity class locations | [For SK](https://drive.google.com/file/d/14JfZm4sIxxKT5pxaEBE0Sf2HH10dOe_c) |
-| userGcMeta | Data table | Growth curve metadata | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1ugECJVNkglSSQFVqnk5ayG6q38l6AWe9) |
-| userGcM3 | Data table | User provided growth curve data | [Google Drive](https://drive.google.com/file/d/1u7o2BzPZ2Bo7hNcC8nEctNpDmp7ce84m) |
-| disturbanceMeta | Data table |  Table defining the disturbance event types | [Google Drive](https://drive.google.com/file/d/12z25mHl7McRm1ee7V7dgtSHdLP8-QEZp) |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module input objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+   <th style="text-align:left;"> Source </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> masterRaster </td>
+   <td style="text-align:left;"> SpatRaster </td>
+   <td style="text-align:left;"> Raster template defining the study area. Default is a test area in the managed forests of SK. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> adminLocator </td>
+   <td style="text-align:left;"> sourceID, sf, SpatRaster, or character </td>
+   <td style="text-align:left;"> Canada administrative boundary name(s). Defaults to 'Saskatchewan'. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageLocator </td>
+   <td style="text-align:left;"> sf or SpatRaster </td>
+   <td style="text-align:left;"> Spatial data source of cohort ages. Default is the 2012 CASFRI inventory backtracked to 1985. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageDataYear </td>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:left;"> Year that the ages in `ageLocator` represent. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> spsLocator </td>
+   <td style="text-align:left;"> sf or SpatRaster </td>
+   <td style="text-align:left;"> Spatial data source of cohort species locations. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1wQwL595kkxseq9CtDKLvHQgJ8JxS8x-L"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> prodLocator </td>
+   <td style="text-align:left;"> sf or SpatRaster </td>
+   <td style="text-align:left;"> Spatial data source of productivity class locations. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/14JfZm4sIxxKT5pxaEBE0Sf2HH10dOe_c"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve metadata. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1rnBRxkvUj7whrVJ8vr9-IpjNTUTdQl-F"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcM3 </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve volumes. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1rnBRxkvUj7whrVJ8vr9-IpjNTUTdQl-F"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceRastersURL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> The sourceURL is the Wulder and White disturbance rasters for SK covering 1984-2011. If this URL is provided by the user, the disturbances will be processed into a list of `disturbanceRasters` for CBM_dataPrep </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/12YnuQYytjcBej0_kdodLchPg7z9LygCt"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> If the Wulder and White disturbance rasters are used, the metadata table describing their events is provided. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/12z25mHl7McRm1ee7V7dgtSHdLP8-QEZp"> link </a>
+</td>
+  </tr>
+</tbody>
+</table>
 
 ## Module functioning
 
