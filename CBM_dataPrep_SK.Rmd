@@ -68,15 +68,16 @@ data.table::as.data.table(df_params)[, .(
 
 ## Outputs
 
-| Name | Class | Description |
-|------|-------|-------------|
-| masterRaster | SpatRaster | Raster of study area |
-| adminLocator | Character | Spatial data source of Canada's administrative boundary names |
-| ageLocator | SpatRaster | Spatial data source of cohort ages or a single value to use for all cohorts |
-| cohortLocators | List | List of values or spatial data sources |
-| curveID | Character | Column(s) name(s) uniquely defining each growth curve |
-| disturbanceRasters | list | Disturbance rasters for each simulation year |
-| disturbanceMeta | Data table | Disturbance rasters metadata |
+```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
+data.table::as.data.table(df_outputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc
+)] |>
+  knitr::kable(caption = "List of module output objects and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Links to other modules
 

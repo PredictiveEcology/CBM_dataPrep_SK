@@ -168,15 +168,73 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 
 ## Outputs
 
-| Name | Class | Description |
-|------|-------|-------------|
-| masterRaster | SpatRaster | Raster of study area |
-| adminLocator | Character | Spatial data source of Canada's administrative boundary names |
-| ageLocator | SpatRaster | Spatial data source of cohort ages or a single value to use for all cohorts |
-| cohortLocators | List | List of values or spatial data sources |
-| curveID | Character | Column(s) name(s) uniquely defining each growth curve |
-| disturbanceRasters | list | Disturbance rasters for each simulation year |
-| disturbanceMeta | Data table | Disturbance rasters metadata |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module output objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> masterRaster </td>
+   <td style="text-align:left;"> SpatRaster </td>
+   <td style="text-align:left;"> Default `masterRaster` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> adminLocator </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> Default `adminLocator` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageLocator </td>
+   <td style="text-align:left;"> SpatRaster or character </td>
+   <td style="text-align:left;"> Default `ageLocator` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageDataYear </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> Data year of default `ageLocator` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageBacktrackSplit </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> Default `ageBacktrackSplit` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cohortLocators </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> List of cohort locators including `spsLocator` and `prodLocator`. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> curveID </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Default `curveID` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Default `userGcMeta` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcM3 </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Default `userGcM3` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceRasters </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> The Wulder and White disturbance rasters if they are used. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> The Wulder and White disturbance raster metadata if they are used. </td>
+  </tr>
+</tbody>
+</table>
 
 ## Links to other modules
 
