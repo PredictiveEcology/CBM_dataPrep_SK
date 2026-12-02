@@ -124,6 +124,44 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 </tbody>
 </table>
 
+### Parameters
+
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module parameters and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Default </th>
+   <th style="text-align:left;"> Range </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> parallel.cores </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Number of cores to use in parallel processing </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> parallel.tileSize </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> 2500 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Raster tile size when using parallel processing </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .useCache </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> .inputOb.... </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Cache module events </td>
+  </tr>
+</tbody>
+</table>
+
 ## Module functioning
 
 [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git) has a single event used to read in user-provided information or provide study area specific defaults. By default, it sets the administrative boundary name, reads in and prepares default disturbance rasters for SK (Wulder and white), sets the study area by creating `masterRaster`, and reads in any study area specific rasters. 
