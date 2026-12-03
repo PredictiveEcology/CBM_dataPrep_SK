@@ -1,9 +1,7 @@
 ---
 title: "CBM_dataPrep_SK"
-author:
-  - Celine Boisvenue
-  - Camille Giuliano
-date: "March 2025"
+subtitle: "v.1.0.0.9000"
+date: "Last updated: 2026-12-01"
 output:
   html_document:
     keep_md: yes
@@ -16,8 +14,15 @@ editor_options:
 # CBM_dataPrep_SK
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_datPrep_SK/issues).
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_dataPrep_SK/issues).
 :::
+
+### Authors
+
+- Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
+- Alex M Chubaty <achubaty@for-cast.ca> [ctb]
+- Camille Giuliano <camsgiu@gmail.com> [ctb]
+- Susan Murray <murray.e.susan@gmail.com> [ctb]
 
 ## Overview
 
@@ -25,17 +30,137 @@ This documentation is work in progress. Potential discrepancies and omissions ma
 
 ## Inputs
 
-| Name | Class | Description | Source |
-|-----------------|-----------------|---------------------|-----------------|
-| masterRaster | SpatRaster | Raster of study area | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1zUyFH8k6Ef4c_GiWMInKbwAl6m6gvLJW) |
-| adminLocator | SpatRaster | Spatial data source of Canada's administrative boundary names | [Statistics Canada](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpr_000a21a_e.zip) |
-| ageLocator | SpatRaster | Spatial data source of stand age | for SK: [2012 CASFRI inventory](https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs) | 
-| ageDataYear | Numeric | Year that the ages in ageLocator represent | [2012 CASFRI inventory](https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs) |
-| spsLocator | SpatRaster | Spatial data source of cohort species locations | [2012 CASFRI inventory](https://drive.google.com/file/d/1wQwL595kkxseq9CtDKLvHQgJ8JxS8x-L) |
-| prodLocator | SpatRaster | Spatial data source of productivity class locations | [For SK](https://drive.google.com/file/d/14JfZm4sIxxKT5pxaEBE0Sf2HH10dOe_c) |
-| userGcMeta | Data table | Growth curve metadata | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1ugECJVNkglSSQFVqnk5ayG6q38l6AWe9) |
-| userGcM3 | Data table | User provided growth curve data | [Google Drive](https://drive.google.com/file/d/1u7o2BzPZ2Bo7hNcC8nEctNpDmp7ce84m) |
-| disturbanceMeta | Data table |  Table defining the disturbance event types | [Google Drive](https://drive.google.com/file/d/12z25mHl7McRm1ee7V7dgtSHdLP8-QEZp) |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module input objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+   <th style="text-align:left;"> Source </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> masterRaster </td>
+   <td style="text-align:left;"> SpatRaster </td>
+   <td style="text-align:left;"> Raster template defining the study area. Default is a test area in the managed forests of SK. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> adminLocator </td>
+   <td style="text-align:left;"> sourceID, sf, SpatRaster, or character </td>
+   <td style="text-align:left;"> Canada administrative boundary name(s). Defaults to 'Saskatchewan'. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageLocator </td>
+   <td style="text-align:left;"> sf or SpatRaster </td>
+   <td style="text-align:left;"> Spatial data source of cohort ages. Default is the 2012 CASFRI inventory backtracked to 1985. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageDataYear </td>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:left;"> Year that the ages in `ageLocator` represent. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> spsLocator </td>
+   <td style="text-align:left;"> sf or SpatRaster </td>
+   <td style="text-align:left;"> Spatial data source of cohort species locations. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1wQwL595kkxseq9CtDKLvHQgJ8JxS8x-L"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> prodLocator </td>
+   <td style="text-align:left;"> sf or SpatRaster </td>
+   <td style="text-align:left;"> Spatial data source of productivity class locations. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/14JfZm4sIxxKT5pxaEBE0Sf2HH10dOe_c"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve metadata. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1rnBRxkvUj7whrVJ8vr9-IpjNTUTdQl-F"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcM3 </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve volumes. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1rnBRxkvUj7whrVJ8vr9-IpjNTUTdQl-F"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceRastersURL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> The sourceURL is the Wulder and White disturbance rasters for SK covering 1984-2011. If this URL is provided by the user, the disturbances will be processed into a list of `disturbanceRasters` for CBM_dataPrep </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/12YnuQYytjcBej0_kdodLchPg7z9LygCt"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> If the Wulder and White disturbance rasters are used, the metadata table describing their events is provided. </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/12z25mHl7McRm1ee7V7dgtSHdLP8-QEZp"> link </a>
+</td>
+  </tr>
+</tbody>
+</table>
+
+### Parameters
+
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module parameters and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Default </th>
+   <th style="text-align:left;"> Range </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> parallel.cores </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Number of cores to use in parallel processing </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> parallel.tileSize </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> 2500 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Raster tile size when using parallel processing </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .useCache </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> .inputOb.... </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Cache module events </td>
+  </tr>
+</tbody>
+</table>
 
 ## Module functioning
 
@@ -43,15 +168,73 @@ This documentation is work in progress. Potential discrepancies and omissions ma
 
 ## Outputs
 
-| Name | Class | Description |
-|------|-------|-------------|
-| masterRaster | SpatRaster | Raster of study area |
-| adminLocator | Character | Spatial data source of Canada's administrative boundary names |
-| ageLocator | SpatRaster | Spatial data source of cohort ages or a single value to use for all cohorts |
-| cohortLocators | List | List of values or spatial data sources |
-| curveID | Character | Column(s) name(s) uniquely defining each growth curve |
-| disturbanceRasters | list | Disturbance rasters for each simulation year |
-| disturbanceMeta | Data table | Disturbance rasters metadata |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module output objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> masterRaster </td>
+   <td style="text-align:left;"> SpatRaster </td>
+   <td style="text-align:left;"> Default `masterRaster` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> adminLocator </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> Default `adminLocator` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageLocator </td>
+   <td style="text-align:left;"> SpatRaster or character </td>
+   <td style="text-align:left;"> Default `ageLocator` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageDataYear </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> Data year of default `ageLocator` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> ageBacktrackSplit </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> Default `ageBacktrackSplit` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cohortLocators </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> List of cohort locators including `spsLocator` and `prodLocator`. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> curveID </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Default `curveID` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Default `userGcMeta` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcM3 </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Default `userGcM3` if not provided elsewhere by user. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceRasters </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> The Wulder and White disturbance rasters if they are used. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> The Wulder and White disturbance raster metadata if they are used. </td>
+  </tr>
+</tbody>
+</table>
 
 ## Links to other modules
 

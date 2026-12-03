@@ -1,9 +1,7 @@
 ---
 title: "CBM_dataPrep_SK"
-author:
-  - Celine Boisvenue
-  - Camille Giuliano
-date: "March 2025"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_dataPrep_SK', path = '..')$version`"
+date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
     keep_md: yes
@@ -12,13 +10,23 @@ editor_options:
   markdown: 
     wrap: sentence
 ---
-```{r setup-CBM_dataPrep, include = FALSE}
+```{r setup, include = FALSE}
+moduleName <- "CBM_dataPrep_SK"
+options(knitr.kable.NA = '')
 ```
 # CBM_dataPrep_SK
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_datPrep_SK/issues).
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_dataPrep_SK/issues).
 :::
+
+### Authors
+
+```{r authors, results = 'asis', echo = FALSE}
+paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = "..")$authors)) |>
+  paste(collapse = "\n") |> 
+  cat()
+```
 
 ## Overview
 
@@ -26,17 +34,33 @@ This documentation is work in progress. Potential discrepancies and omissions ma
 
 ## Inputs
 
-| Name | Class | Description | Source |
-|-----------------|-----------------|---------------------|-----------------|
-| masterRaster | SpatRaster | Raster of study area | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1zUyFH8k6Ef4c_GiWMInKbwAl6m6gvLJW) |
-| adminLocator | SpatRaster | Spatial data source of Canada's administrative boundary names | [Statistics Canada](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpr_000a21a_e.zip) |
-| ageLocator | SpatRaster | Spatial data source of stand age | for SK: [2012 CASFRI inventory](https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs) | 
-| ageDataYear | Numeric | Year that the ages in ageLocator represent | [2012 CASFRI inventory](https://drive.google.com/file/d/1ip4VGdKjPhQjElxJjHkM_1BoVM2C_sXs) |
-| spsLocator | SpatRaster | Spatial data source of cohort species locations | [2012 CASFRI inventory](https://drive.google.com/file/d/1wQwL595kkxseq9CtDKLvHQgJ8JxS8x-L) |
-| prodLocator | SpatRaster | Spatial data source of productivity class locations | [For SK](https://drive.google.com/file/d/14JfZm4sIxxKT5pxaEBE0Sf2HH10dOe_c) |
-| userGcMeta | Data table | Growth curve metadata | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1ugECJVNkglSSQFVqnk5ayG6q38l6AWe9) |
-| userGcM3 | Data table | User provided growth curve data | [Google Drive](https://drive.google.com/file/d/1u7o2BzPZ2Bo7hNcC8nEctNpDmp7ce84m) |
-| disturbanceMeta | Data table |  Table defining the disturbance event types | [Google Drive](https://drive.google.com/file/d/12z25mHl7McRm1ee7V7dgtSHdLP8-QEZp) |
+```{r inputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_inputs <- SpaDES.core::moduleInputs(moduleName, "..")
+data.table::as.data.table(df_inputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc,
+  Source      = sapply(sourceURL, function(x) ifelse(is.na(x), x, "link"))
+)] |>
+  knitr::kable(caption = "List of module input objects and their description.") |>
+  kableExtra::column_spec(4, link = df_inputs$sourceURL) |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
+
+### Parameters
+
+```{r params, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_params <- SpaDES.core::moduleParams(moduleName, "..")
+data.table::as.data.table(df_params)[, .(
+  Name        = paramName,
+  Class       = paramClass,
+  Default     = default,
+  Range       = mapply(function(min, max) paste(na.omit(c(min, max)), collapse = " - "), min, max),
+  Description = paramDesc
+)] |>
+  knitr::kable(caption = "List of module parameters and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Module functioning
 
@@ -44,15 +68,16 @@ This documentation is work in progress. Potential discrepancies and omissions ma
 
 ## Outputs
 
-| Name | Class | Description |
-|------|-------|-------------|
-| masterRaster | SpatRaster | Raster of study area |
-| adminLocator | Character | Spatial data source of Canada's administrative boundary names |
-| ageLocator | SpatRaster | Spatial data source of cohort ages or a single value to use for all cohorts |
-| cohortLocators | List | List of values or spatial data sources |
-| curveID | Character | Column(s) name(s) uniquely defining each growth curve |
-| disturbanceRasters | list | Disturbance rasters for each simulation year |
-| disturbanceMeta | Data table | Disturbance rasters metadata |
+```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
+data.table::as.data.table(df_outputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc
+)] |>
+  knitr::kable(caption = "List of module output objects and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Links to other modules
 
