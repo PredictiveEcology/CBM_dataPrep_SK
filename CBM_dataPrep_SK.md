@@ -1,7 +1,7 @@
 ---
 title: "CBM_dataPrep_SK"
 subtitle: "v.1.0.0.9000"
-date: "Last updated: 2026-12-03"
+date: "Last updated: 2026-12-09"
 output:
   html_document:
     keep_md: yes
@@ -20,9 +20,9 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 ### Authors
 
 - Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
+- Susan Murray <murray.e.susan@gmail.com> [aut]
 - Alex M Chubaty <achubaty@for-cast.ca> [ctb]
 - Camille Giuliano <camsgiu@gmail.com> [ctb]
-- Susan Murray <murray.e.susan@gmail.com> [ctb]
 
 ## Overview
 
