@@ -55,11 +55,15 @@ defineModule(sim, list(
       sourceURL = "https://drive.google.com/file/d/14JfZm4sIxxKT5pxaEBE0Sf2HH10dOe_c"),
     expectsInput(
       objectName = "userGcMeta", objectClass = "data.table",
-      desc = "Growth curve metadata.", #TODO: Define default data source
+      desc = paste(
+        "Growth curve metadata.",
+        "Default is the Boisvenue et al. (2016) curves developed from re-measured field plots covering the managed forest of Saskatchewan."),
       sourceURL = "https://drive.google.com/file/d/1rnBRxkvUj7whrVJ8vr9-IpjNTUTdQl-F"),
     expectsInput(
       objectName = "userGcM3", objectClass = "data.table",
-      desc = "Growth curve volumes.", #TODO: Define default data source
+      desc = paste(
+        "Growth curve volumes.",
+        "Default is the Boisvenue et al. (2016) curves developed from re-measured field plots covering the managed forest of Saskatchewan."),
       sourceURL = "https://drive.google.com/file/d/1rnBRxkvUj7whrVJ8vr9-IpjNTUTdQl-F"),
     expectsInput(
       objectName = "disturbanceRastersURL", objectClass = "character",
