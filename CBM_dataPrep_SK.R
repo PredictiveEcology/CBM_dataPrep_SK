@@ -28,7 +28,8 @@ defineModule(sim, list(
                     "Number of cores to use in parallel processing"),
     defineParameter("parallel.tileSize", "integer", 2500L, NA, NA,
                     "Raster tile size when using parallel processing"),
-    defineParameter(".useCache", "character", ".inputObjects", NA, NA, "Cache module events")
+    defineParameter(".useCache", "character", ".inputObjects", NA, NA, "Cache module events"),
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA, "Study area buffer distance required to prevent edge effects")
   ),
   inputObjects = bindrows(
     expectsInput(
